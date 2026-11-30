@@ -12,6 +12,8 @@
   --text-secondary: #6b7280;
   --border-color: #e5e7eb;
   --card-bg: #ffffff;
+    --button-bg: #334155;
+  --button-hover: #1e293b;
 }
 
 [data-theme='dark'] {
@@ -22,6 +24,8 @@
   --text-secondary: #9ca3af;
   --border-color: #374151;
   --card-bg: #1f2937;
+   --button-bg: #475569;
+  --button-hover: #64748b;
 }
 
 body {

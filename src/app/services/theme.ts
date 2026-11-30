@@ -5,11 +5,17 @@ export type Theme = 'light' | 'dark';
 @Service()
 export class ThemeService {
   readonly theme = signal<Theme>('light');
-
   constructor() {
     const savedTheme = localStorage.getItem('theme');
 
+    console.log('Saved theme:', savedTheme);
+
     this.setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+    console.log(
+      'Applied theme:',
+      document.documentElement.getAttribute('data-theme')
+    );
   }
 
   setTheme(theme: Theme): void {

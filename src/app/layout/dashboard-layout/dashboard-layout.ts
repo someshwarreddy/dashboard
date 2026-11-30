@@ -10,15 +10,18 @@ import { filter } from 'rxjs';
 import { User } from '../../services/user';
 import { updateUserImage } from '../../store/auth.actions';
 import { NotificationState } from '../../services/notification-state.service';
+import { LanguageService } from '../../services/language';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-dashboard-layout',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, ClickOutside],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, ClickOutside,  TranslatePipe],
   templateUrl: './dashboard-layout.html',
   styleUrl: './dashboard-layout.scss'
 })
 export class DashboardLayout {
+  languageService = inject(LanguageService);
   readonly notificationState = inject(NotificationState);
   uploading = signal(false);
   uploadError = signal('');

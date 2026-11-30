@@ -1,0 +1,9 @@
+{
+  "dashboard": "Dashboard",
+  "products": "Products",
+  "users": "Users",
+  "orders": "Orders",
+  "reports": "Reports",
+  "settings": "Settings",
+  "logout": "Logout"
+}

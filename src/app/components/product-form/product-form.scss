@@ -1,27 +1,37 @@
 
+:host {
+  display: block;
+}
+
+// Form container
+
 form {
   max-width: 500px;
   margin: 24px auto;
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
 
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
+// Labels
+
 label {
   display: flex;
   flex-direction: column;
   gap: 6px;
-
   font-size: 14px;
   font-weight: 600;
-  color: #374151;
+  color: var(--text-primary);
 }
+
+// Form inputs
 
 input[type="text"],
 input[type="number"],
@@ -29,16 +39,20 @@ input[type="file"] {
   width: 100%;
   box-sizing: border-box;
   padding: 10px 12px;
-
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 15px;
-  background: #fff;
+  background: var(--bg-primary);
+  color: var(--text-primary);
 
   &:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: var(--focus-color);
+    box-shadow: 0 0 0 3px rgb(107 114 128 / 12%);
+  }
+
+  &::placeholder {
+    color: var(--text-secondary);
   }
 }
 
@@ -47,40 +61,53 @@ input[type="file"] {
   padding: 8px;
 }
 
+// Image preview
+
 img {
   width: 160px;
   height: 160px;
   object-fit: cover;
   border-radius: 10px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
 }
+
+// Submit button
 
 button {
   padding: 11px 18px;
-  border: none;
+  border: 1px solid var(--button-bg);
   border-radius: 8px;
-
-  background: #2563eb;
-  color: white;
-
+  background: var(--button-bg);
+  color: #fff;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease;
 
-  &:hover {
-    background: #1d4ed8;
+  &:hover:not(:disabled) {
+    background: var(--button-hover);
+    border-color: var(--button-hover);
   }
 
   &:disabled {
-    background: #9ca3af;
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
     cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 3px;
   }
 }
 
+// Validation messages
+
 small {
   display: block;
-  color: #dc2626;
+  color: #ef4444;
   font-size: 13px;
   font-weight: 500;
 }
-

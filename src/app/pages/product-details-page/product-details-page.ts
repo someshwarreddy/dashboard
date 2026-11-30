@@ -1,6 +1,6 @@
 
 import { Store } from '@ngrx/store';
-import {  Router, RouterLink,  RouterOutlet } from '@angular/router';
+import {  Router,  RouterOutlet } from '@angular/router';
 import { Component, computed, inject, input, } from '@angular/core';
 import * as ProductSelectors from '../../store/product.selectors';
 import { ProductDetails } from '../../components/product-details/product-details';
@@ -8,7 +8,7 @@ import { Product } from '../../models/product';
 import { Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-product-details-page',
-  imports: [ProductDetails, RouterLink, RouterOutlet],
+  imports: [ProductDetails, RouterOutlet],
   templateUrl: './product-details-page.html',
   styleUrl: './product-details-page.scss',
 })

@@ -259,7 +259,7 @@
   }
 
   &:hover {
-    background: var(--sidebar-hover);
+   background: var(--button-bg, #334155);
     box-shadow: 0 3px 8px rgb(15 23 42 / 15%);
   }
 

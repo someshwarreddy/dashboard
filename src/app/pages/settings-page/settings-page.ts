@@ -12,6 +12,8 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Actions, ofType } from '@ngrx/effects';
 import { ThemeService } from '../../services/theme';
+// import { LanguageService } from '../../services/language';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'app-settings-page',
   imports: [ReactiveFormsModule],
@@ -19,6 +21,14 @@ import { ThemeService } from '../../services/theme';
   styleUrl: './settings-page.scss',
 })
 export class SettingsPage {
+  // languageService = inject(LanguageService);
+
+  readonly languages = [
+    { code: 'en', name: 'English' },
+    { code: 'hi', name: 'Hindi' },
+    { code: 'te', name: 'Telugu' }
+  ] as const;
+  translate = inject(TranslateService);
   private store = inject(Store);
   private fb = inject(FormBuilder);
   loading = this.store.selectSignal(selectLoading);
@@ -67,4 +77,8 @@ export class SettingsPage {
       AuthActions.updateProfile(this.profileForm.getRawValue())
     );
   }
+  changeLanguage(language: string): void {
+  this.translate.use(language);
+  localStorage.setItem('language', language);
+}
 }

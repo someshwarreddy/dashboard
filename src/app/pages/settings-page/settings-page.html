@@ -63,4 +63,34 @@
       </button>
     </div>
   </div>
+  <!-- <div class="setting-group">
+  <label for="language">Application Language</label>
+
+  <select
+    id="language"
+    [value]="languageService.language()"
+    (change)="languageService.setLanguage($any($event.target).value)"
+  >
+    @for (language of languages; track language.code) {
+      <option [value]="language.code">
+        {{ language.name }}
+      </option>
+    }
+  </select> -->
+<!-- </div> -->
+ <div class="setting-group">
+  <label for="language">Application Language</label>
+
+  <select
+    id="language"
+    [value]="translate.currentLang()"
+    (change)="changeLanguage($any($event.target).value)"
+  >
+    @for (language of languages; track language.code) {
+      <option [value]="language.code">
+        {{ language.name }}
+      </option>
+    }
+  </select>
+</div>
 </section>

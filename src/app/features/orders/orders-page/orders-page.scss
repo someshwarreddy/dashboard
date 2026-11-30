@@ -195,11 +195,11 @@
   margin-top: 10px;
 
   background: var(--avatar-bg, #e0e7ff);
-
+  color: var(--avatar-text, #3730a3);
 
   border: 1px solid var(--button-bg);
   border-radius: 7px;
-  color: var(--avatar-text, #3730a3);
+
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
