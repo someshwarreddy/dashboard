@@ -3,55 +3,53 @@
   max-width: 500px;
   margin: 24px auto;
   padding: 24px;
-
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
 
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
+  h2 {
+    margin: 0 0 18px;
+    color: var(--text-primary);
+    font-size: 22px;
+  }
 
-.selected-product h2 {
-  margin: 0 0 18px;
-  font-size: 22px;
-  color: #111827;
-}
+  p {
+    margin: 10px 0;
+    color: var(--text-secondary);
+    font-size: 16px;
+  }
 
-.selected-product p {
-  margin: 10px 0;
-  color: #4b5563;
-  font-size: 16px;
-}
+  strong {
+    color: var(--text-primary);
+    font-size: 18px;
+  }
 
-.selected-product strong {
-  color: #111827;
-  font-size: 18px;
-}
+  button {
+    margin: 16px 8px 0 0;
+    padding: 10px 16px;
+    border: 1px solid var(--button-bg);
+    border-radius: 8px;
+    background: var(--button-bg);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
 
-.selected-product button {
-  margin: 16px 8px 0 0;
-  padding: 10px 16px;
+    &:hover {
+      background: var(--button-hover);
+      border-color: var(--button-hover);
+    }
 
-  border: none;
-  border-radius: 8px;
+    &:first-of-type {
+      background: var(--focus-color);
+      border-color: var(--focus-color);
 
-  background: #2563eb;
-  color: white;
-
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:hover {
-    background: #1d4ed8;
+      &:hover {
+        filter: brightness(0.9);
+      }
+    }
   }
 }
-
-.selected-product button:first-of-type {
-  background: #6b7280;
-
-  &:hover {
-    background: #4b5563;
-  }
-}
-

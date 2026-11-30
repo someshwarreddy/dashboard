@@ -80,3 +80,21 @@ export const updateUserImage = createAction(
   '[Auth] Update User Profile Image',
   props<{ image: string }>()
 );
+export const updateProfile = createAction(
+  '[Auth] Update Profile',
+  props<{
+    name: string;
+    email: string;
+    phone: string;
+  }>()
+);
+
+export const updateProfileSuccess = createAction(
+  '[Auth] Update Profile Success',
+  props<{ user: User }>()
+);
+
+export const updateProfileFailure = createAction(
+  '[Auth] Update Profile Failure',
+  props<{ error: string }>()
+);

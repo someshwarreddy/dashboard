@@ -1,24 +1,26 @@
-// .products {
-//   display: grid;
-//   grid-template-columns: repeat(3, 1fr);
-//   gap: 15px;
-// }
 
 :host {
   display: block;
 }
 
-.products , .product-list {
+// Product grid
+
+.products,
+.product-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
   padding: 20px 0;
 }
 
+// Products table
 
 .products-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-bg);
 }
 
 .products-table {
@@ -28,9 +30,9 @@
 
   th {
     padding: 14px 16px;
-    background: #f9fafb;
-    border-bottom: 1px solid #e5e7eb;
-    color: #6b7280;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -40,72 +42,82 @@
 
   td {
     padding: 14px 16px;
-    border-bottom: 1px solid #e5e7eb;
-    color: #374151;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
     font-size: 14px;
     vertical-align: middle;
   }
 
-  tbody tr:hover {
-    background: #fafbfc;
-  }
+  tbody tr {
+    transition: background 0.2s ease;
 
-  tbody tr:last-child td {
-    border-bottom: 0;
+    &:hover {
+      background: var(--hover-bg);
+    }
+
+    &:last-child td {
+      border-bottom: 0;
+    }
   }
 }
 
+// Product ID
+
 .product-id {
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 13px;
 }
 
+// Product price
+
 .product-price {
-  color: #111827;
+  color: var(--text-primary);
   font-weight: 700;
   white-space: nowrap;
 }
+
+// Action column
 
 .actions-column {
   text-align: right;
   white-space: nowrap;
 }
 
+// Action buttons
+
 .view-button,
 .delete-button {
   padding: 7px 11px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
-  background: #fff;
+  background: var(--card-bg);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .view-button {
   margin-right: 8px;
-  color: #374151;
+  color: var(--text-primary);
 
   &:hover {
-    background: #f3f4f6;
+    background: var(--hover-bg);
   }
 }
 
 .delete-button {
-  border-color: #fecaca;
+  border-color: var(--warning-border);
+  background: var(--danger-bg);
   color: #dc2626;
 
   &:hover {
-    background: #fef2f2;
+    filter: brightness(0.95);
   }
 }
 
-@media (max-width: 640px) {
-  .products-table th,
-  .products-table td {
-    padding: 12px 10px;
-  }
-}
+// Empty state
+
 .empty-state {
   padding: 48px 20px;
   text-align: center;
@@ -117,14 +129,22 @@
 
   h3 {
     margin: 0 0 8px;
-    color: #111827;
+    color: var(--text-primary);
     font-size: 18px;
   }
 
   p {
     margin: 0;
-    color: #6b7280;
+    color: var(--text-secondary);
     font-size: 14px;
   }
 }
 
+// Responsive
+
+@media (max-width: 640px) {
+  .products-table th,
+  .products-table td {
+    padding: 12px 10px;
+  }
+}

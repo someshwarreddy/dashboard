@@ -17,7 +17,7 @@ export interface ProductState {
   products: Product[];
   loading: boolean;
   error: string | null;
- localProducts: Product[]; // Add this line
+  localProducts: Product[]; // Add this line
   selectedProductId: number | null;
   deletingId: number | null;
   creating: boolean;
@@ -56,12 +56,20 @@ export interface AuthState {
   error: string | null;
   authInitialized: boolean;
 }
+// export interface User {
+//   _id: string;
+//   name: string;
+//   email: string;
+//   role: 'admin' | 'user';
+//   image?: string;
+// }
 export interface User {
   _id: string;
   name: string;
   email: string;
   role: 'admin' | 'user';
-   image?: string;
+  image?: string;
+  phone?: string;
 }
 
 export const initialAuthState: AuthState = {

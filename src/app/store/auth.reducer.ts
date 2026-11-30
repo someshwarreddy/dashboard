@@ -89,4 +89,22 @@ on(AuthActions.updateUserImage, (state, { image }) => ({
     ? { ...state.user, image }
     : null
 })),
+on(AuthActions.updateProfile, state => ({
+  ...state,
+  loading: true,
+  error: null
+})),
+
+on(AuthActions.updateProfileSuccess, (state, { user }) => ({
+  ...state,
+  user,
+  loading: false,
+  error: null
+})),
+
+on(AuthActions.updateProfileFailure, (state, { error }) => ({
+  ...state,
+  loading: false,
+  error
+})),
 );

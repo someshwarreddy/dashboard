@@ -1,8 +1,8 @@
 
-<nav>
+<!-- <nav>
   <a routerLink="reviews">Reviews</a>
   <a routerLink="specifications">Specifications</a>
-</nav>
+</nav> -->
 @if (storedProduct(); as product) {
   <app-product-details
     [product]="product"
@@ -10,7 +10,7 @@
   />
 }
 
-<button (click)="goBack()">
+<!-- <button (click)="goBack()">
   Back to Products
 </button>
 <button (click)="changeTab('overview')">
@@ -21,7 +21,7 @@
   Reviews
 </button>
 <a routerLink="reviews">Reviews</a>
-<p>Current Tab: {{ activeTab() }}</p>
+<p>Current Tab: {{ activeTab() }}</p> -->
 
 
 <router-outlet></router-outlet>

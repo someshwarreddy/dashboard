@@ -1,1 +1,66 @@
-<p>settings-page works!</p>
+<section class="settings-container">
+    <h2>My Profile</h2>
+    @if (loading()) {
+    <p>Saving profile...</p>
+    }
+    @if (successMessage()) {
+    <p class="success-message">{{ successMessage() }}</p>
+    }
+    @if (error()) {
+    <p class="error-message">{{ error() }}</p>
+    }
+    @if (user()) {
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" type="text" formControlName="name" />
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" formControlName="email" />
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" formControlName="phone" />
+        </div>
+
+        <button type="submit" [disabled]="loading()">
+            {{ loading() ? 'Saving...' : 'Save Changes' }}
+        </button>
+
+    </form>
+    } @else {
+    <p>Loading profile...</p>
+    }
+</section>
+<section class="appearance-section">
+  <h2>Appearance</h2>
+
+  <div class="theme-control">
+    <div>
+      <h3>Theme</h3>
+      <p>Choose your preferred dashboard appearance.</p>
+    </div>
+
+    <div class="theme-options">
+      <button
+        type="button"
+        [class.active]="theme() === 'light'"
+        (click)="themeService.setTheme('light')"
+      >
+        Light
+      </button>
+
+      <button
+        type="button"
+        [class.active]="theme() === 'dark'"
+        (click)="themeService.setTheme('dark')"
+      >
+        Dark
+      </button>
+    </div>
+  </div>
+</section>

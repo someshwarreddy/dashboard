@@ -1,18 +1,22 @@
 button {
   margin: 16px 8px 0 0;
   padding: 10px 16px;
-
-  border: none;
+  border: 1px solid var(--button-bg);
   border-radius: 8px;
-
-  background: #2563eb;
-  color: white;
-
+  background: var(--button-bg);
+  color: #fff;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease;
 
-  &:hover {
-    background: #1d4ed8;
+  &:hover:not(:disabled) {
+    background: var(--button-hover);
+    border-color: var(--button-hover);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }
