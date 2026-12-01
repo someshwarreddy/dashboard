@@ -6,34 +6,34 @@
             <span>Enterprise</span>
         </div>
 
-
-
         <div class="nav-section">
-            <p class="nav-heading">MAIN MENU</p>
+            <p class="nav-heading">{{ 'mainMenu' | translate }}</p>
 
             <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }">
                 <span class="nav-icon">▦</span>
-                <span> <p>{{ 'products' | translate }}</p></span>
+                <span>
+                    <p>{{ 'products' | translate }}</p>
+                </span>
             </a>
             <a routerLink="/orders" routerLinkActive="active">
                 <span class="nav-icon">▤</span>
-                <span>Orders</span>
+                <span>{{ 'orders' | translate }}</span>
             </a>
             <a routerLink="/admin/users" routerLinkActive="active">
                 <span class="nav-icon">♙</span>
-                <span>Users</span>
+                <span>{{ 'users' | translate }}</span>
             </a>
 
             <a routerLink="/admin/reports" routerLinkActive="active">
                 <span class="nav-icon">▥</span>
-                <span>Reports</span>
+                <span>{{ 'reports' | translate }}</span>
             </a>
-        <!-- </div>
+            <!-- </div>
 
         <div class="sidebar-bottom"> -->
             <a routerLink="/admin/settings" routerLinkActive="active">
                 <span class="nav-icon">⚙</span>
-                <span>Settings</span>
+                <span>{{ 'settings' | translate }}</span>
             </a>
         </div>
     </aside>
@@ -41,9 +41,9 @@
     <div class="main-area">
         <header class="topbar">
             <div class="breadcrumb">
-                <span>Workspace</span>
+                <span>{{ 'workspace' | translate }}</span>
                 <span>/</span>
-                <strong>Enterprise Dashboard</strong>
+                <span>{{ 'workspace' | translate }}</span>
             </div>
 
             <div class="topbar-actions">
@@ -94,9 +94,9 @@
                             <span>📷</span>
 
                             @if (uploading()) {
-                            Uploading...
+                            {{ 'uploading' | translate }}
                             } @else {
-                            Change profile picture
+                            {{ 'changeProfilePicture' | translate }}
                             }
 
                             <input type="file" accept="image/jpeg,image/png,image/webp"
@@ -108,7 +108,8 @@
                         }
                         <button type="button" class="dropdown-item logout-item" (click)="logout()">
                             <span>↪</span>
-                            Logout
+                          
+{{ 'logout' | translate }}
                         </button>
                     </div>
                     }

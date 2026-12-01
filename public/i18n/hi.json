@@ -1,9 +1,13 @@
 {
-  "dashboard": "डैशबोर्ड",
+  "mainMenu": "मुख्य मेनू",
   "products": "उत्पाद",
-  "users": "उपयोगकर्ता",
   "orders": "ऑर्डर",
+  "users": "उपयोगकर्ता",
   "reports": "रिपोर्ट",
   "settings": "सेटिंग्स",
+  "workspace": "कार्यक्षेत्र",
+  "enterpriseDashboard": "एंटरप्राइज डैशबोर्ड",
+  "uploading": "अपलोड हो रहा है...",
+  "changeProfilePicture": "प्रोफ़ाइल तस्वीर बदलें",
   "logout": "लॉग आउट"
 }

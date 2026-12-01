@@ -1,9 +1,13 @@
 {
-  "dashboard": "Dashboard",
+  "mainMenu": "MAIN MENU",
   "products": "Products",
-  "users": "Users",
   "orders": "Orders",
+  "users": "Users",
   "reports": "Reports",
   "settings": "Settings",
+  "workspace": "Workspace",
+  "enterpriseDashboard": "Enterprise Dashboard",
+  "uploading": "Uploading...",
+  "changeProfilePicture": "Change profile picture",
   "logout": "Logout"
 }

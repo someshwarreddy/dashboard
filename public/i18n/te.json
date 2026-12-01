@@ -1,9 +1,13 @@
 {
-  "dashboard": "డాష్‌బోర్డ్",
+  "mainMenu": "ప్రధాన మెను",
   "products": "ఉత్పత్తులు",
-  "users": "వినియోగదారులు",
   "orders": "ఆర్డర్లు",
+  "users": "వినియోగదారులు",
   "reports": "నివేదికలు",
   "settings": "సెట్టింగ్‌లు",
+  "workspace": "కార్యస్థలం",
+  "enterpriseDashboard": "ఎంటర్‌ప్రైజ్ డాష్‌బోర్డ్",
+  "uploading": "అప్‌లోడ్ అవుతోంది...",
+  "changeProfilePicture": "ప్రొఫైల్ చిత్రాన్ని మార్చండి",
   "logout": "లాగ్ అవుట్"
 }
