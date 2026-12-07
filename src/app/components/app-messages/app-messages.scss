@@ -1,0 +1,79 @@
+.app-messages-container {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  width: min(1000px, calc(100vw - 32px));
+}
+
+.app-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+  animation: slide-in 0.25s ease-out;
+
+  .message-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  button {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  &.success {
+    border-left: 4px solid #16a34a;
+  }
+
+  &.error {
+    border-left: 4px solid #dc2626;
+  }
+
+  &.warning {
+    border-left: 4px solid #d97706;
+  }
+
+  &.info {
+    border-left: 4px solid #2563eb;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .app-messages-container {
+    top: 70px;
+  }
+}

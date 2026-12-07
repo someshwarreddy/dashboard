@@ -1,16 +1,19 @@
 import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, exhaustMap, of, switchMap, debounceTime, distinctUntilChanged } from 'rxjs';
+import { catchError, map, exhaustMap, of, switchMap, debounceTime, distinctUntilChanged, tap } from 'rxjs';
 
 import * as ProductActions from './product.actions';
 import { ProductService } from '../services/product.service';
+import { TranslateService } from '@ngx-translate/core';
+import { AppMessageService } from '../services/app-message';
 
 @Injectable()
 export class ProductEffects {
 
   private actions$ = inject(Actions);
   private productService = inject(ProductService);
-
+  private appMessage = inject(AppMessageService);
+private translate = inject(TranslateService);
 
   loadProducts$ = createEffect(() =>
     this.actions$.pipe(
@@ -187,4 +190,104 @@ export class ProductEffects {
       )
     )
   );
+  createProductSuccessMessage$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(ProductActions.createProductSuccess),
+      tap(() =>
+        this.appMessage.success(
+          this.translate.instant('messages.productCreated')
+        )
+      )
+    ),
+  { dispatch: false }
+);
+
+createProductFailureMessage$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(ProductActions.createProductFailure),
+      tap(() =>
+        this.appMessage.error(
+          this.translate.instant('messages.productCreateFailed')
+        )
+      )
+    ),
+  { dispatch: false }
+);
+updateProductSuccessMessage$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(ProductActions.updateProductSuccess),
+      tap(() =>
+        this.appMessage.success(
+          this.translate.instant('messages.productUpdated')
+        )
+      )
+    ),
+  { dispatch: false }
+);
+
+updateProductFailureMessage$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(ProductActions.updateProductFailure),
+      tap(() =>
+        this.appMessage.error(
+          this.translate.instant('messages.productUpdateFailed')
+        )
+      )
+    ),
+  { dispatch: false }
+);
+deleteProductSuccessMessage$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(ProductActions.deleteProductSuccess),
+      tap(() =>
+        this.appMessage.success(
+          this.translate.instant('messages.productDeleted')
+        )
+      )
+    ),
+  { dispatch: false }
+);
+
+deleteProductFailureMessage$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(ProductActions.deleteProductFailure),
+      tap(() =>
+        this.appMessage.error(
+          this.translate.instant('messages.productDeleteFailed')
+        )
+      )
+    ),
+  { dispatch: false }
+);
+putProductSuccessMessage$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(ProductActions.putProductSuccess),
+      tap(() =>
+        this.appMessage.success(
+          this.translate.instant('messages.productReplaced')
+        )
+      )
+    ),
+  { dispatch: false }
+);
+
+putProductFailureMessage$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(ProductActions.putProductFailure),
+      tap(() =>
+        this.appMessage.error(
+          this.translate.instant('messages.productReplaceFailed')
+        )
+      )
+    ),
+  { dispatch: false }
+);
 }

@@ -1,0 +1,41 @@
+<div class="app-messages-container">
+  @for (message of appMessageService.messages(); track message.id) {
+   <div
+  class="app-message"
+  [class.success]="message.type === 'success'"
+  [class.error]="message.type === 'error'"
+  [class.warning]="message.type === 'warning'"
+  [class.info]="message.type === 'info'"
+>
+
+      <div class="message-content">
+        @switch (message.type) {
+          @case ('success') {
+            <span>✓</span>
+          }
+          @case ('error') {
+            <span>✕</span>
+          }
+          @case ('warning') {
+            <span>⚠</span>
+          }
+          @case ('info') {
+            <span>ℹ</span>
+          }
+        }
+
+        <span>{{ message.message }}</span>
+      </div>
+
+      <button
+        type="button"
+        aria-label="Dismiss message"
+        (click)="appMessageService.dismiss(message.id)"
+      >
+        ×
+      </button>
+
+    </div>
+  }
+  
+</div>

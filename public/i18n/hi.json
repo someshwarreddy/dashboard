@@ -9,5 +9,15 @@
   "enterpriseDashboard": "एंटरप्राइज डैशबोर्ड",
   "uploading": "अपलोड हो रहा है...",
   "changeProfilePicture": "प्रोफ़ाइल तस्वीर बदलें",
-  "logout": "लॉग आउट"
+  "logout": "लॉग आउट",
+  "messages": {
+    "productCreated": "उत्पाद सफलतापूर्वक बनाया गया",
+    "productCreateFailed": "उत्पाद बनाने में विफलता",
+    "productUpdated": "उत्पाद सफलतापूर्वक अपडेट किया गया",
+    "productUpdateFailed": "उत्पाद अपडेट करने में विफलता",
+    "productDeleted": "उत्पाद सफलतापूर्वक हटा दिया गया",
+    "productDeleteFailed": "उत्पाद हटाने में विफलता",
+    "productReplaced": "उत्पाद सफलतापूर्वक प्रतिस्थापित किया गया",
+    "productReplaceFailed": "उत्पाद को प्रतिस्थापित करने में वि�फलता"
+  }
 }

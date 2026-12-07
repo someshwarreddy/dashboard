@@ -4,10 +4,11 @@ import { Store } from '@ngrx/store';
 import * as AuthActions from './store/auth.actions';
 // import { ThemeService } from './services/theme';
 import { TranslateService } from '@ngx-translate/core';
+import { AppMessages } from './components/app-messages/app-messages';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,],
+  imports: [RouterOutlet, AppMessages],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

@@ -9,5 +9,15 @@
   "enterpriseDashboard": "Enterprise Dashboard",
   "uploading": "Uploading...",
   "changeProfilePicture": "Change profile picture",
-  "logout": "Logout"
+  "logout": "Logout",
+  "messages": {
+    "productCreated": "Product created successfully",
+    "productCreateFailed": "Failed to create product",
+    "productUpdated": "Product updated successfully",
+    "productUpdateFailed": "Failed to update product",
+    "productDeleted": "Product deleted successfully",
+    "productDeleteFailed": "Failed to delete product",
+    "productReplaced": "Product replaced successfully",
+    "productReplaceFailed": "Failed to replace product"
+  }
 }

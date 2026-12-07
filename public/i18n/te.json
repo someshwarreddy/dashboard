@@ -9,5 +9,15 @@
   "enterpriseDashboard": "ఎంటర్‌ప్రైజ్ డాష్‌బోర్డ్",
   "uploading": "అప్‌లోడ్ అవుతోంది...",
   "changeProfilePicture": "ప్రొఫైల్ చిత్రాన్ని మార్చండి",
-  "logout": "లాగ్ అవుట్"
+  "logout": "లాగ్ అవుట్",
+  "messages": {
+    "productCreated": "ఉత్పత్తి విజయవంతంగా సృష్టించబడింది",
+    "productCreateFailed": "ఉత్పత్తిని సృష్టించడం విఫలమైంది",
+    "productUpdated": "ఉత్పత్తి విజయవంతంగా నవీకరించబడింది",
+    "productUpdateFailed": "ఉత్పత్తిని నవీకరించడం విఫలమైంది",
+    "productDeleted": "ఉత్పత్తి విజయవంతంగా తొలగించబడింది",
+    "productDeleteFailed": "ఉత్పత్తిని తొలగించడం విఫలమైంది",
+    "productReplaced": "ఉత్పత్తి విజయవంతంగా ప్రతిస్థాపిత కొనబడినది",
+    "productReplaceFailed": "ఉత్పత్తిని ప్రతిస్థాపనలో విఫలత"
+  }
 }
