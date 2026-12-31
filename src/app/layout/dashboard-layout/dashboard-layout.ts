@@ -12,6 +12,7 @@ import { updateUserImage } from '../../store/auth.actions';
 import { NotificationState } from '../../services/notification-state.service';
 import { LanguageService } from '../../services/language';
 import { TranslatePipe } from '@ngx-translate/core';
+import { environment } from '../../../environments/environment.prod';
 
 @Component({
   selector: 'app-dashboard-layout',
@@ -41,13 +42,13 @@ export class DashboardLayout {
     const name = this.userName().trim();
     return name ? name.charAt(0).toUpperCase() : 'U';
   });
-  profileImageUrl = computed(() => {
-    const image = this.user()?.image;
+ profileImageUrl = computed(() => {
+  const image = this.user()?.image;
 
-    return image
-      ? `http://localhost:5000${image}`
-      : null;
-  });
+  return image
+    ? `${environment.backendUrl}${image}`
+    : null;
+});
   constructor() {
   this.notificationState.loadUnreadCount();
 

@@ -4,13 +4,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { Notification } from '../models/notification';
+import { environment } from '../../environments/environment';
 
 @Service()
 export class NotificationService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:5000/api/notifications';
+  private readonly apiUrl = `${environment.apiUrl}/notifications`;
 
   // API 1: Get logged-in user's notifications
   getNotifications(): Observable<Notification[]> {
@@ -24,19 +25,19 @@ export class NotificationService {
     );
   }
 
-  // API 3: Mark one notification as read using notification id 
- markAsRead(id: string): Observable<{
-  message: string;
-  notification: Notification;
-}> {
-  return this.http.patch<{
+  // API 3: Mark one notification as read using notification id
+  markAsRead(id: string): Observable<{
     message: string;
     notification: Notification;
-  }>(
-    `${this.apiUrl}/${id}/read`,
-    {}
-  );
-}
+  }> {
+    return this.http.patch<{
+      message: string;
+      notification: Notification;
+    }>(
+      `${this.apiUrl}/${id}/read`,
+      {}
+    );
+  }
 
   // API 4: Mark all notifications as read
   markAllAsRead(): Observable<{

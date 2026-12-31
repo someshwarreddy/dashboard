@@ -52,7 +52,7 @@
       <div class="user-info">
         <div class="user-avatar">
           @if (user.image && !imageFailed().has(user._id)) {
-          <img [src]="'http://localhost:5000' + user.image" [alt]="user.name" (error)="onImageError(user._id)" />
+          <img [src]="backendUrl + user.image" [alt]="user.name" (error)="onImageError(user._id)" />
           } @else {
           <span>{{ getInitials(user.name) }}</span>
           }

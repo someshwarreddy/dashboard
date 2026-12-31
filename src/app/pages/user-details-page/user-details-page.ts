@@ -10,7 +10,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Userstate } from '../../services/userstate';
-
+import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-user-details-page',
   imports: [RouterLink],
@@ -22,6 +22,7 @@ export class UserDetailsPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   readonly userState = inject(Userstate);
   private readonly destroyRef = inject(DestroyRef);
+  readonly backendUrl = environment.backendUrl;
   imageFailed = signal(false);
   ngOnInit(): void {
  this.route.paramMap

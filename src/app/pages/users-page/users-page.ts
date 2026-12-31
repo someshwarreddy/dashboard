@@ -12,6 +12,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Userstate } from '../../services/userstate';
 import { User } from '../../services/user';
 import { HttpErrorResponse } from '@angular/common/http';
+import { environment } from '../../../environments/environment.prod';
 
 @Component({
   selector: 'app-users-page',
@@ -29,7 +30,7 @@ export class UsersPage implements OnInit {
   private readonly router = inject(Router);
   imageFailed = signal<Set<string>>(new Set());
   resendingId = signal<string | null>(null);
-
+readonly backendUrl = environment.backendUrl;
   ngOnInit(): void {
     this.userState.loadUsers();
   }

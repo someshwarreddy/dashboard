@@ -1,3 +1,4 @@
+
 import { Service, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -10,11 +11,13 @@ import {
   UsersApiResponse
 } from '../models/managed-user';
 
+import { environment } from '../../environments/environment';
+
 @Service()
 export class User {
 
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:5000/api/users';
+  private readonly apiUrl = `${environment.apiUrl}/users`;
 
   getUsers(
     page: number,
@@ -33,31 +36,34 @@ export class User {
 
   }
 
-getUserById(id: string): Observable<UserDetailsResponse> {
-  return this.http.get<UserDetailsResponse>(
-    `${this.apiUrl}/${id}`
-  );
-}
-uploadProfileImage(file: File): Observable<UserDetailsResponse> {
-  const formData = new FormData();
+  getUserById(id: string): Observable<UserDetailsResponse> {
+    return this.http.get<UserDetailsResponse>(
+      `${this.apiUrl}/${id}`
+    );
+  }
 
-  formData.append('image', file);
+  uploadProfileImage(file: File): Observable<UserDetailsResponse> {
+    const formData = new FormData();
 
-  return this.http.post<UserDetailsResponse>(
-    `${this.apiUrl}/upload-profile-image`,
-    formData
-  );
-}
-createUser(user: CreateUserRequest): Observable<CreateUserResponse> {
-  return this.http.post<CreateUserResponse>(
-    this.apiUrl,
-    user
-  );
-}
-resendActivation(userId: string): Observable<ResendActivationResponse> {
-  return this.http.post<ResendActivationResponse>(
-    `${this.apiUrl}/${userId}/resend-activation`,
-    {}
-  );
-}
+    formData.append('image', file);
+
+    return this.http.post<UserDetailsResponse>(
+      `${this.apiUrl}/upload-profile-image`,
+      formData
+    );
+  }
+
+  createUser(user: CreateUserRequest): Observable<CreateUserResponse> {
+    return this.http.post<CreateUserResponse>(
+      this.apiUrl,
+      user
+    );
+  }
+
+  resendActivation(userId: string): Observable<ResendActivationResponse> {
+    return this.http.post<ResendActivationResponse>(
+      `${this.apiUrl}/${userId}/resend-activation`,
+      {}
+    );
+  }
 }
